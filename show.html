@@ -1,0 +1,880 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>🎆 Fireworks Show 2026</title>
+<style>
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  
+  body {
+    background: #0a0a1a;
+    color: #fff;
+    font-family: 'Segoe UI', sans-serif;
+    overflow: hidden;
+    height: 100vh;
+  }
+
+  /* Starfield */
+  .stars {
+    position: fixed;
+    inset: 0;
+    background: radial-gradient(ellipse at center, #1a1a3e 0%, #0a0a1a 100%);
+    z-index: 0;
+  }
+  .star {
+    position: absolute;
+    background: white;
+    border-radius: 50%;
+    animation: twinkle 2s infinite alternate;
+  }
+  @keyframes twinkle { from { opacity: 0.2; } to { opacity: 1; } }
+
+  /* Slides */
+  .slideshow {
+    position: relative;
+    z-index: 10;
+    height: 100vh;
+    width: 100vw;
+  }
+
+  .slide {
+    position: absolute;
+    inset: 0;
+    display: none;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    padding: 40px;
+    animation: fadeIn 0.5s ease;
+  }
+  .slide.active { display: flex; }
+  @keyframes fadeIn { from { opacity: 0; transform: translateY(20px); } to { opacity: 1; transform: translateY(0); } }
+
+  /* Title slide */
+  .slide-title h1 {
+    font-size: 4rem;
+    font-weight: 900;
+    background: linear-gradient(135deg, #ff6b35, #ffd700, #ff6b35);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+    text-align: center;
+    text-shadow: none;
+    filter: drop-shadow(0 0 30px rgba(255, 200, 0, 0.5));
+    margin-bottom: 20px;
+  }
+  .slide-title .subtitle {
+    font-size: 1.4rem;
+    color: #ffd700;
+    opacity: 0.8;
+    margin-bottom: 10px;
+  }
+  .slide-title .total {
+    font-size: 1.1rem;
+    color: #aaa;
+    margin-top: 10px;
+  }
+  .slide-title .emoji-row {
+    font-size: 3rem;
+    margin: 20px 0;
+    animation: bounce 1s infinite alternate;
+  }
+  @keyframes bounce { from { transform: scale(1); } to { transform: scale(1.1); } }
+
+  /* Section slides */
+  .slide-section h2 {
+    font-size: 3.5rem;
+    font-weight: 900;
+    text-align: center;
+    margin-bottom: 15px;
+  }
+  .slide-section.cakes h2 { color: #ff6b35; }
+  .slide-section.reloadables h2 { color: #4fc3f7; }
+  .slide-section .section-stats {
+    display: flex;
+    gap: 40px;
+    margin-top: 20px;
+  }
+  .stat-box {
+    background: rgba(255,255,255,0.05);
+    border: 1px solid rgba(255,255,255,0.1);
+    border-radius: 16px;
+    padding: 20px 30px;
+    text-align: center;
+  }
+  .stat-box .num {
+    font-size: 2.5rem;
+    font-weight: 900;
+    color: #ffd700;
+  }
+  .stat-box .label {
+    font-size: 0.85rem;
+    color: #aaa;
+    margin-top: 4px;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+  }
+
+  /* Product slides */
+  .slide-product {
+    flex-direction: row;
+    gap: 50px;
+    align-items: center;
+    justify-content: center;
+    max-width: 1200px;
+    margin: 0 auto;
+  }
+  .product-info {
+    flex: 1;
+    max-width: 480px;
+  }
+  .product-info .product-name {
+    font-size: 1.9rem;
+    font-weight: 900;
+    color: #ffd700;
+    margin-bottom: 8px;
+    line-height: 1.2;
+  }
+  .product-info .product-brand {
+    font-size: 0.9rem;
+    color: #aaa;
+    margin-bottom: 16px;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+  }
+  .product-info .tags {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin-bottom: 16px;
+  }
+  .tag {
+    background: rgba(255,107,53,0.2);
+    border: 1px solid rgba(255,107,53,0.4);
+    border-radius: 20px;
+    padding: 4px 12px;
+    font-size: 0.8rem;
+    color: #ff6b35;
+  }
+  .tag.blue {
+    background: rgba(79,195,247,0.2);
+    border-color: rgba(79,195,247,0.4);
+    color: #4fc3f7;
+  }
+  .tag.gold {
+    background: rgba(255,215,0,0.2);
+    border-color: rgba(255,215,0,0.4);
+    color: #ffd700;
+  }
+  .product-info .description {
+    font-size: 1rem;
+    color: #ccc;
+    line-height: 1.6;
+    margin-bottom: 20px;
+  }
+  .product-info .price-row {
+    display: flex;
+    align-items: center;
+    gap: 20px;
+  }
+  .price {
+    font-size: 2rem;
+    font-weight: 900;
+    color: #4caf50;
+  }
+  .shots-info {
+    font-size: 0.9rem;
+    color: #aaa;
+    line-height: 1.6;
+  }
+
+  .video-panel {
+    flex: 1;
+    max-width: 500px;
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+  }
+  .video-thumb {
+    width: 100%;
+    aspect-ratio: 16/9;
+    border-radius: 16px;
+    border: 2px solid rgba(255,255,255,0.1);
+    overflow: hidden;
+    position: relative;
+    cursor: pointer;
+    text-decoration: none;
+    display: block;
+    transition: border-color 0.2s, transform 0.2s;
+  }
+  .video-thumb:hover { border-color: #ff0000; transform: scale(1.02); }
+  .video-thumb img {
+    width: 100%; height: 100%;
+    object-fit: cover;
+    display: block;
+  }
+  .video-thumb .play-overlay {
+    position: absolute;
+    inset: 0;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    background: rgba(0,0,0,0.35);
+    transition: background 0.2s;
+  }
+  .video-thumb:hover .play-overlay { background: rgba(180,0,0,0.5); }
+  .video-thumb .play-btn {
+    width: 64px; height: 64px;
+    background: #ff0000;
+    border-radius: 14px;
+    display: flex; align-items: center; justify-content: center;
+    font-size: 1.6rem;
+    box-shadow: 0 4px 20px rgba(255,0,0,0.5);
+    margin-bottom: 10px;
+  }
+  .video-thumb .watch-label {
+    color: white;
+    font-size: 0.85rem;
+    font-weight: 600;
+    text-shadow: 0 1px 4px rgba(0,0,0,0.8);
+  }
+
+  /* Navigation */
+  .nav {
+    position: fixed;
+    bottom: 30px;
+    left: 50%;
+    transform: translateX(-50%);
+    z-index: 100;
+    display: flex;
+    align-items: center;
+    gap: 16px;
+    background: rgba(0,0,0,0.6);
+    backdrop-filter: blur(10px);
+    border: 1px solid rgba(255,255,255,0.1);
+    border-radius: 50px;
+    padding: 12px 24px;
+  }
+  .nav-btn {
+    background: rgba(255,255,255,0.1);
+    border: 1px solid rgba(255,255,255,0.2);
+    color: white;
+    border-radius: 50%;
+    width: 40px;
+    height: 40px;
+    font-size: 1.1rem;
+    cursor: pointer;
+    transition: all 0.2s;
+    display: flex; align-items: center; justify-content: center;
+  }
+  .nav-btn:hover { background: rgba(255,215,0,0.3); border-color: #ffd700; }
+  .nav-counter {
+    font-size: 0.85rem;
+    color: #aaa;
+    min-width: 80px;
+    text-align: center;
+  }
+  .nav-dots {
+    display: flex;
+    gap: 5px;
+    flex-wrap: wrap;
+    max-width: 300px;
+    justify-content: center;
+  }
+  .dot {
+    width: 6px;
+    height: 6px;
+    border-radius: 50%;
+    background: rgba(255,255,255,0.2);
+    cursor: pointer;
+    transition: all 0.2s;
+  }
+  .dot.active { background: #ffd700; transform: scale(1.4); }
+  .dot.section { background: rgba(255,107,53,0.5); width: 8px; height: 8px; }
+  .dot.section.active { background: #ff6b35; }
+
+  /* Progress bar */
+  .progress {
+    position: fixed;
+    top: 0;
+    left: 0;
+    height: 3px;
+    background: linear-gradient(90deg, #ff6b35, #ffd700);
+    transition: width 0.3s;
+    z-index: 100;
+  }
+
+  /* Keyboard hint */
+  .hint {
+    position: fixed;
+    top: 20px;
+    right: 20px;
+    font-size: 0.75rem;
+    color: rgba(255,255,255,0.3);
+    z-index: 100;
+  }
+</style>
+</head>
+<body>
+
+<div class="stars" id="stars"></div>
+<div class="progress" id="progress"></div>
+<div class="hint">← → Arrow keys or click to navigate</div>
+
+<div class="slideshow" id="slideshow">
+
+  <!-- SLIDE 0: TITLE -->
+  <div class="slide slide-title active" data-index="0">
+    <div class="emoji-row">🎆🎇✨🧨🎆</div>
+    <h1>FIREWORKS 2026</h1>
+    <div class="subtitle">The Annual Lineup</div>
+    <div class="section-stats" style="margin-top:30px;">
+      <div class="stat-box"><div class="num">60</div><div class="label">Total Cakes</div></div>
+      <div class="stat-box"><div class="num">336</div><div class="label">Total Shells</div></div>
+      <div class="stat-box"><div class="num">3,228+</div><div class="label">Total Shots</div></div>
+      <div class="stat-box"><div class="num">$1,768</div><div class="label">Total Budget</div></div>
+    </div>
+  </div>
+
+  <!-- SLIDE 1: CAKES SECTION -->
+  <div class="slide slide-section cakes" data-index="1">
+    <div style="font-size:4rem;margin-bottom:20px;">🎂🔥</div>
+    <h2>THE CAKES</h2>
+    <div style="color:#aaa;font-size:1.1rem;margin-bottom:30px;">Multi-shot aerial artillery</div>
+    <div class="section-stats">
+      <div class="stat-box"><div class="num">12</div><div class="label">Products</div></div>
+      <div class="stat-box"><div class="num">60</div><div class="label">Cakes</div></div>
+      <div class="stat-box"><div class="num">3,228</div><div class="label">Shots</div></div>
+      <div class="stat-box"><div class="num">$977</div><div class="label">Spent</div></div>
+    </div>
+  </div>
+
+  <!-- CAKE 1: JELLYFISH JAMBOREE -->
+  <div class="slide slide-product" data-index="2">
+    <div class="product-info">
+      <div class="product-name">🪼 JELLYFISH JAMBOREE</div>
+      <div class="product-brand">2″ Shell Cake</div>
+      <div class="tags">
+        <span class="tag">2/1 pack</span>
+        <span class="tag gold">9 shots</span>
+        <span class="tag blue">50 sec</span>
+      </div>
+      <div class="description">
+        The showstopper. Massive 2-inch breaks that bloom into giant jellyfish-shaped bursts in the sky. 9 enormous breaks — each one fills the sky. Slow, deliberate, breathtaking. This is what people remember.
+      </div>
+      <div class="price-row">
+        <div class="price">$79.48</div>
+        <div class="shots-info">9 shots · 50s duration<br>$4.42 per break 💥</div>
+      </div>
+    </div>
+    <div class="video-panel">
+      <a class="video-thumb" href="https://www.youtube.com/watch?v=KTKPWU1eBjA" target="_blank">
+        <img src="https://img.youtube.com/vi/KTKPWU1eBjA/hqdefault.jpg" alt="Jellyfish Jamboree" onerror="this.src='https://img.youtube.com/vi/KTKPWU1eBjA/0.jpg'">
+        <div class="play-overlay">
+          <div class="play-btn">▶</div>
+          <div class="watch-label">Watch on YouTube</div>
+        </div>
+      </a>
+    </div>
+  </div>
+
+  <!-- CAKE 2: NISHIKI MINE -->
+  <div class="slide slide-product" data-index="3">
+    <div class="product-info">
+      <div class="product-name">⛩️ NISHIKI MINE</div>
+      <div class="product-brand">500g Cake</div>
+      <div class="tags">
+        <span class="tag">4/1 pack</span>
+      </div>
+      <div class="description">
+        Japanese-inspired mine effects launch clusters of stars in dramatic spreads. Nishiki (錦) means "brocade" — expect richly layered color patterns that fill the sky with intricate bursts.
+      </div>
+      <div class="price-row">
+        <div class="price">$118.96</div>
+        <div class="shots-info">4 cakes · 500g each</div>
+      </div>
+    </div>
+    <div class="video-panel">
+      <a class="video-thumb" href="https://www.youtube.com/watch?v=GxcndG9Axbk" target="_blank">
+        <img src="https://img.youtube.com/vi/GxcndG9Axbk/hqdefault.jpg" alt="Nishiki Mine" onerror="this.src='https://img.youtube.com/vi/GxcndG9Axbk/0.jpg'">
+        <div class="play-overlay">
+          <div class="play-btn">▶</div>
+          <div class="watch-label">Watch on YouTube</div>
+        </div>
+      </a>
+    </div>
+  </div>
+
+  <!-- CAKE 3: AMERICA FIRST (RACCOON) -->
+  <div class="slide slide-product" data-index="4">
+    <div class="product-info">
+      <div class="product-name">🦝🇺🇸 AMERICA FIRST</div>
+      <div class="product-brand">500g Cake · aka "RACCOON"</div>
+      <div class="tags">
+        <span class="tag">4/1 pack</span>
+      </div>
+      <div class="description">
+        Patriotic red, white & blue effects with the wild unpredictability of a raccoon getting into the trash. Bold, loud, unapologetically American. The nickname says it all.
+      </div>
+      <div class="price-row">
+        <div class="price">$107.74</div>
+        <div class="shots-info">4 cakes · 500g each</div>
+      </div>
+    </div>
+    <div class="video-panel">
+      <a class="video-thumb" href="https://www.youtube.com/watch?v=GU7HAIR95SI" target="_blank">
+        <img src="https://img.youtube.com/vi/GU7HAIR95SI/hqdefault.jpg" alt="America First" onerror="this.src='https://img.youtube.com/vi/GU7HAIR95SI/0.jpg'">
+        <div class="play-overlay">
+          <div class="play-btn">▶</div>
+          <div class="watch-label">Watch on YouTube</div>
+        </div>
+      </a>
+    </div>
+  </div>
+
+  <!-- CAKE 4: RULES OF MAGIC -->
+  <div class="slide slide-product" data-index="5">
+    <div class="product-info">
+      <div class="product-name">🪄 RULES OF MAGIC</div>
+      <div class="product-brand">200g Zipper Cake</div>
+      <div class="tags">
+        <span class="tag gold">182 shots</span>
+        <span class="tag blue">21 sec</span>
+        <span class="tag">ZIPPER</span>
+      </div>
+      <div class="description">
+        182 shots in 21 seconds. That's a zipper — rapid-fire machine gun of effects. Non-stop barrage of color. This is pure chaos in the best possible way. 8.7 shots per second.
+      </div>
+      <div class="price-row">
+        <div class="price">$88.88</div>
+        <div class="shots-info">182 shots · 21s · $0.49/shot 🔥</div>
+      </div>
+    </div>
+    <div class="video-panel">
+      <a class="video-thumb" href="https://www.youtube.com/watch?v=10DMMQTAeVA" target="_blank">
+        <img src="https://img.youtube.com/vi/10DMMQTAeVA/hqdefault.jpg" alt="Rules of Magic" onerror="this.src='https://img.youtube.com/vi/10DMMQTAeVA/0.jpg'">
+        <div class="play-overlay">
+          <div class="play-btn">▶</div>
+          <div class="watch-label">Watch on YouTube</div>
+        </div>
+      </a>
+    </div>
+  </div>
+
+  <!-- CAKE 5: CLUSTER BOMB -->
+  <div class="slide slide-product" data-index="6">
+    <div class="product-info">
+      <div class="product-name">💣 CLUSTER BOMB</div>
+      <div class="product-brand">200g Cake</div>
+      <div class="tags">
+        <span class="tag">2/1 pack</span>
+        <span class="tag gold">240 shots</span>
+        <span class="tag blue">56 sec</span>
+      </div>
+      <div class="description">
+        240 shots over 56 seconds — the best value on the list at $0.25/shot. Clusters of effects detonate in sequence creating a sustained barrage. Great for filling gaps in the show timeline.
+      </div>
+      <div class="price-row">
+        <div class="price">$59.56</div>
+        <div class="shots-info">240 shots · 56s · $0.25/shot 💰</div>
+      </div>
+    </div>
+    <div class="video-panel">
+      <a class="video-thumb" href="https://www.youtube.com/watch?v=m8XoUsU4wcE" target="_blank">
+        <img src="https://img.youtube.com/vi/m8XoUsU4wcE/hqdefault.jpg" alt="Cluster Bomb" onerror="this.src='https://img.youtube.com/vi/m8XoUsU4wcE/0.jpg'">
+        <div class="play-overlay">
+          <div class="play-btn">▶</div>
+          <div class="watch-label">Watch on YouTube</div>
+        </div>
+      </a>
+    </div>
+  </div>
+
+  <!-- CAKE 6: HOIST THE COLORS -->
+  <div class="slide slide-product" data-index="7">
+    <div class="product-info">
+      <div class="product-name">🏴‍☠️ HOIST THE COLORS</div>
+      <div class="product-brand">500g Cake · FINALE ELEMENT</div>
+      <div class="tags">
+        <span class="tag">3/1 pack</span>
+        <span class="tag gold">147 shots</span>
+        <span class="tag blue">55 sec</span>
+        <span class="tag" style="background:rgba(255,0,0,0.2);border-color:rgba(255,0,0,0.4);color:#ff4444;">MEGA FINALE</span>
+      </div>
+      <div class="description">
+        ⚠️ These 3 cakes are designed to fire simultaneously as one MEGA CAKE finale. 147 shots × 3 = 441 shots firing in unison for 55 seconds of pure sky domination. Light all three at once.
+      </div>
+      <div class="price-row">
+        <div class="price">$77.53</div>
+        <div class="shots-info">147 shots/cake · 3 cakes = 441 total<br>Light simultaneously!</div>
+      </div>
+    </div>
+    <div class="video-panel">
+      <a class="video-thumb" href="https://www.youtube.com/watch?v=InXQxsNRt1Y" target="_blank">
+        <img src="https://img.youtube.com/vi/InXQxsNRt1Y/hqdefault.jpg" alt="Hoist The Colors" onerror="this.src='https://img.youtube.com/vi/InXQxsNRt1Y/0.jpg'">
+        <div class="play-overlay">
+          <div class="play-btn">▶</div>
+          <div class="watch-label">Watch on YouTube</div>
+        </div>
+      </a>
+    </div>
+  </div>
+
+  <!-- CAKE 7: SHOGUN 16 SHOT -->
+  <div class="slide slide-product" data-index="8">
+    <div class="product-info">
+      <div class="product-name">⚔️ SHOGUN 16 SHOT ASSORTED</div>
+      <div class="product-brand">500g Cake</div>
+      <div class="tags">
+        <span class="tag">4/4 pack</span>
+        <span class="tag gold">16 shots</span>
+      </div>
+      <div class="description">
+        16 assorted large breaks from Shogun — one of the premium brands. Each shot delivers a different effect: crossettes, brocades, pistils, kamuro. The variety keeps the crowd guessing.
+      </div>
+      <div class="price-row">
+        <div class="price">$104.05</div>
+        <div class="shots-info">16 shots · assorted effects<br>4 packs of 4</div>
+      </div>
+    </div>
+    <div class="video-panel">
+      <a class="video-thumb" href="https://www.youtube.com/watch?v=R41DuvIH_tU" target="_blank">
+        <img src="https://img.youtube.com/vi/R41DuvIH_tU/hqdefault.jpg" alt="Shogun 16 Shot" onerror="this.src='https://img.youtube.com/vi/R41DuvIH_tU/0.jpg'">
+        <div class="play-overlay">
+          <div class="play-btn">▶</div>
+          <div class="watch-label">Watch on YouTube</div>
+        </div>
+      </a>
+    </div>
+  </div>
+
+  <!-- CAKE 8: MONKEY BUSINESS -->
+  <div class="slide slide-product" data-index="9">
+    <div class="product-info">
+      <div class="product-name">🐒 MONKEY BUSINESS</div>
+      <div class="product-brand">200g Cake</div>
+      <div class="tags">
+        <span class="tag">12/1 pack</span>
+        <span class="tag gold">25 shots</span>
+        <span class="tag blue">23 sec</span>
+        <span class="tag">12 CAKES 😬</span>
+      </div>
+      <div class="description">
+        12 cakes of pure monkey business. 25 shots each, 23 seconds of chaos per cake. With 12 cakes you can stagger them throughout the show or go absolutely feral and light them all. Your call.
+      </div>
+      <div class="price-row">
+        <div class="price">$106.17</div>
+        <div class="shots-info">12 × 25 shots = 300 total shots<br>$0.35/shot 🐒</div>
+      </div>
+    </div>
+    <div class="video-panel">
+      <a class="video-thumb" href="https://www.youtube.com/watch?v=lQUWaMk4VMI" target="_blank">
+        <img src="https://img.youtube.com/vi/lQUWaMk4VMI/hqdefault.jpg" alt="Monkey Business" onerror="this.src='https://img.youtube.com/vi/lQUWaMk4VMI/0.jpg'">
+        <div class="play-overlay">
+          <div class="play-btn">▶</div>
+          <div class="watch-label">Watch on YouTube</div>
+        </div>
+      </a>
+    </div>
+  </div>
+
+  <!-- CAKE 9: AMERICAN FIREWORKS ASSORTMENT -->
+  <div class="slide slide-product" data-index="10">
+    <div class="product-info">
+      <div class="product-name">🇺🇸 AMERICAN FIREWORKS ASSORTMENT</div>
+      <div class="product-brand">Assortment Pack</div>
+      <div class="tags">
+        <span class="tag">3/1 pack</span>
+        <span class="tag gold">52 shots</span>
+        <span class="tag blue">25 sec</span>
+        <span class="tag" style="background:rgba(255,215,0,0.15);border-color:rgba(255,215,0,0.3);color:#ffd700;">REPEAT</span>
+      </div>
+      <div class="description">
+        Back by popular demand from last year. Fast, loud, and golden. 52 shots in 25 seconds — this one's a crowd pleaser. If it worked last year, it'll work this year.
+      </div>
+      <div class="price-row">
+        <div class="price">$62.13</div>
+        <div class="shots-info">52 shots · 25s · Fast & loud 🔊</div>
+      </div>
+    </div>
+    <div class="video-panel">
+      <a class="video-thumb" href="https://www.youtube.com/watch?v=w2nqJpx8eto" target="_blank">
+        <img src="https://img.youtube.com/vi/w2nqJpx8eto/hqdefault.jpg" alt="American Fireworks Assortment" onerror="this.src='https://img.youtube.com/vi/w2nqJpx8eto/0.jpg'">
+        <div class="play-overlay">
+          <div class="play-btn">▶</div>
+          <div class="watch-label">Watch on YouTube</div>
+        </div>
+      </a>
+    </div>
+  </div>
+
+  <!-- CAKE 10: KAREN'S SCREAMING NIGHTMARE -->
+  <div class="slide slide-product" data-index="11">
+    <div class="product-info">
+      <div class="product-name">😤 KAREN'S SCREAMING NIGHTMARE</div>
+      <div class="product-brand">200g Zipper Cake</div>
+      <div class="tags">
+        <span class="tag">6/1 pack</span>
+        <span class="tag gold">162 shots</span>
+        <span class="tag blue">44 sec</span>
+        <span class="tag">NOISY ZIPPER</span>
+      </div>
+      <div class="description">
+        162 screaming shots in 44 seconds. The loudest thing on the list. Zipper-style rapid fire with screaming effects — this will wake the neighbors and that's the whole point. Karen will not be pleased.
+      </div>
+      <div class="price-row">
+        <div class="price">$139.37</div>
+        <div class="shots-info">162 shots · 44s · Screaming effects 📢<br>6 cakes of pure noise</div>
+      </div>
+    </div>
+    <div class="video-panel">
+      <a class="video-thumb" href="https://www.youtube.com/watch?v=T0neH6CKoxs" target="_blank">
+        <img src="https://img.youtube.com/vi/T0neH6CKoxs/hqdefault.jpg" alt="Karen's Screaming Nightmare" onerror="this.src='https://img.youtube.com/vi/T0neH6CKoxs/0.jpg'">
+        <div class="play-overlay">
+          <div class="play-btn">▶</div>
+          <div class="watch-label">Watch on YouTube</div>
+        </div>
+      </a>
+    </div>
+  </div>
+
+  <!-- CAKE 11: MORE BANG FOR YOUR BUCK -->
+  <div class="slide slide-product" data-index="12">
+    <div class="product-info">
+      <div class="product-name">💵 MORE BANG FOR YOUR BUCK</div>
+      <div class="product-brand">200g Cake</div>
+      <div class="tags">
+        <span class="tag">4/1 pack</span>
+        <span class="tag" style="background:rgba(76,175,80,0.2);border-color:rgba(76,175,80,0.4);color:#4caf50;">BEST VALUE</span>
+      </div>
+      <div class="description">
+        At $33.88, this is the most affordable item in the lineup — and it literally delivers on the name. Value-priced but not cheap looking. Great filler between the big guns.
+      </div>
+      <div class="price-row">
+        <div class="price">$33.88</div>
+        <div class="shots-info">4 cakes · Budget hero 💰<br>Cheapest on the list</div>
+      </div>
+    </div>
+    <div class="video-panel">
+      <a class="video-thumb" href="https://www.youtube.com/watch?v=ZYGOjfILGIo" target="_blank">
+        <img src="https://img.youtube.com/vi/ZYGOjfILGIo/hqdefault.jpg" alt="More Bang For Your Buck" onerror="this.src='https://img.youtube.com/vi/ZYGOjfILGIo/0.jpg'">
+        <div class="play-overlay">
+          <div class="play-btn">▶</div>
+          <div class="watch-label">Watch on YouTube</div>
+        </div>
+      </a>
+    </div>
+  </div>
+
+  <!-- SLIDE 13: RELOADABLES SECTION -->
+  <div class="slide slide-section reloadables" data-index="13">
+    <div style="font-size:4rem;margin-bottom:20px;">🚀💥</div>
+    <h2>RELOADABLE SHELLS</h2>
+    <div style="color:#aaa;font-size:1.1rem;margin-bottom:30px;">Single-shot mortar artillery</div>
+    <div class="section-stats">
+      <div class="stat-box" style="border-color:rgba(79,195,247,0.3)"><div class="num" style="color:#4fc3f7">4</div><div class="label">Products</div></div>
+      <div class="stat-box" style="border-color:rgba(79,195,247,0.3)"><div class="num" style="color:#4fc3f7">336</div><div class="label">Total Shells</div></div>
+      <div class="stat-box" style="border-color:rgba(79,195,247,0.3)"><div class="num" style="color:#4fc3f7">192</div><div class="label">Total Breaks</div></div>
+      <div class="stat-box" style="border-color:rgba(79,195,247,0.3)"><div class="num" style="color:#4fc3f7">$791</div><div class="label">Spent</div></div>
+    </div>
+  </div>
+
+  <!-- RELOADABLE 1: NEON SKIES -->
+  <div class="slide slide-product" data-index="14">
+    <div class="product-info">
+      <div class="product-name">🌈 NEON SKIES</div>
+      <div class="product-brand">Reloadable Canister Shells</div>
+      <div class="tags">
+        <span class="tag blue">96 shells</span>
+        <span class="tag blue">96 breaks</span>
+        <span class="tag">16 tubes</span>
+      </div>
+      <div class="description">
+        96 canister shells in vivid neon colors. Single breaks — one shell, one massive burst. These are manually loaded and fired one at a time, giving you full control over pacing. Paint the sky in neon.
+      </div>
+      <div class="price-row">
+        <div class="price">$209.19</div>
+        <div class="shots-info">96 shells · 96 breaks · 16 tubes<br>$2.18/shell</div>
+      </div>
+    </div>
+    <div class="video-panel">
+      <a class="video-thumb" href="https://www.youtube.com/watch?v=okAzU4Mikis" target="_blank">
+        <img src="https://img.youtube.com/vi/okAzU4Mikis/hqdefault.jpg" alt="Neon Skies" onerror="this.src='https://img.youtube.com/vi/okAzU4Mikis/0.jpg'">
+        <div class="play-overlay">
+          <div class="play-btn">▶</div>
+          <div class="watch-label">Watch on YouTube</div>
+        </div>
+      </a>
+    </div>
+  </div>
+
+  <!-- RELOADABLE 2: INDEPENDENCE DAY -->
+  <div class="slide slide-product" data-index="15">
+    <div class="product-info">
+      <div class="product-name">🎆 INDEPENDENCE DAY</div>
+      <div class="product-brand">Reloadable Canister Shells</div>
+      <div class="tags">
+        <span class="tag blue">96 shells</span>
+        <span class="tag gold">96 breaks</span>
+        <span class="tag">32 tubes</span>
+        <span class="tag" style="background:rgba(255,215,0,0.15);border-color:rgba(255,215,0,0.3);color:#ffd700;">BIGGEST PACK</span>
+      </div>
+      <div class="description">
+        The biggest reloadable pack on the list — 96 shells across 32 tubes. Patriotic effects designed for the 4th. At $413.94 this is the single most expensive item in the entire show. Worth every penny.
+      </div>
+      <div class="price-row">
+        <div class="price">$206.97</div>
+        <div class="shots-info">96 shells · 32 tubes · $2.16/shell</div>
+      </div>
+    </div>
+    <div class="video-panel">
+      <a class="video-thumb" href="https://www.youtube.com/watch?v=SREvcUmq5tk" target="_blank">
+        <img src="https://img.youtube.com/vi/SREvcUmq5tk/hqdefault.jpg" alt="Independence Day" onerror="this.src='https://img.youtube.com/vi/SREvcUmq5tk/0.jpg'">
+        <div class="play-overlay">
+          <div class="play-btn">▶</div>
+          <div class="watch-label">Watch on YouTube</div>
+        </div>
+      </a>
+    </div>
+  </div>
+
+  <!-- RELOADABLE 3: BAD BOY MASSIVE PACK -->
+  <div class="slide slide-product" data-index="16">
+    <div class="product-info">
+      <div class="product-name">😈 BAD BOY MASSIVE PACK</div>
+      <div class="product-brand">Reloadable Canister Shells · Multi-Break</div>
+      <div class="tags">
+        <span class="tag blue">72 shells</span>
+        <span class="tag gold">12 breaks/shell</span>
+        <span class="tag">12 tubes</span>
+      </div>
+      <div class="description">
+        72 shells that each produce up to 12 breaks — one shell climbs and bursts repeatedly. Massive visual impact per shot. These are the crowd-jaw-dropper shells. Load one, watch the sky erupt.
+      </div>
+      <div class="price-row">
+        <div class="price">$167.79</div>
+        <div class="shots-info">72 shells · up to 12 breaks each<br>$2.33/shell</div>
+      </div>
+    </div>
+    <div class="video-panel">
+      <a class="video-thumb" href="https://www.youtube.com/watch?v=hXCFTjrb2rc" target="_blank">
+        <img src="https://img.youtube.com/vi/hXCFTjrb2rc/hqdefault.jpg" alt="Bad Boy Massive Pack" onerror="this.src='https://img.youtube.com/vi/hXCFTjrb2rc/0.jpg'">
+        <div class="play-overlay">
+          <div class="play-btn">▶</div>
+          <div class="watch-label">Watch on YouTube</div>
+        </div>
+      </a>
+    </div>
+  </div>
+
+  <!-- RELOADABLE 4: BAD BOY DETONATOR PACK -->
+  <div class="slide slide-product" data-index="17">
+    <div class="product-info">
+      <div class="product-name">💥 BAD BOY DETONATOR PACK</div>
+      <div class="product-brand">Reloadable Canister Shells · Multi-Break</div>
+      <div class="tags">
+        <span class="tag blue">72 shells</span>
+        <span class="tag gold">12 breaks/shell</span>
+        <span class="tag">12 tubes</span>
+        <span class="tag" style="background:rgba(255,0,0,0.2);border-color:rgba(255,0,0,0.4);color:#ff4444;">DETONATOR</span>
+      </div>
+      <div class="description">
+        Same shell count as the Massive Pack but the Detonator variant — likely louder report-heavy effects. 72 shells, 12 breaks each. The "detonator" name suggests heavy crackle and concussion effects.
+      </div>
+      <div class="price-row">
+        <div class="price">$241.34</div>
+        <div class="shots-info">72 shells · up to 12 breaks each<br>$3.35/shell · Loudest reloadable</div>
+      </div>
+    </div>
+    <div class="video-panel">
+      <a class="video-thumb" href="https://www.youtube.com/watch?v=5s0aSg3dTnY" target="_blank">
+        <img src="https://img.youtube.com/vi/5s0aSg3dTnY/hqdefault.jpg" alt="Bad Boy Detonator Pack" onerror="this.src='https://img.youtube.com/vi/5s0aSg3dTnY/0.jpg'">
+        <div class="play-overlay">
+          <div class="play-btn">▶</div>
+          <div class="watch-label">Watch on YouTube</div>
+        </div>
+      </a>
+    </div>
+  </div>
+
+  <!-- SLIDE 18: FINALE -->
+  <div class="slide slide-title" data-index="18">
+    <div class="emoji-row" style="font-size:4rem;">🎆🎇🧨💥🎆</div>
+    <h1 style="font-size:3rem;">LET'S GET IT</h1>
+    <div class="subtitle" style="margin-top:20px;">Total Arsenal Summary</div>
+    <div class="section-stats" style="margin-top:20px; flex-wrap:wrap; gap:15px; justify-content:center;">
+      <div class="stat-box"><div class="num">60</div><div class="label">Cakes</div></div>
+      <div class="stat-box"><div class="num">336</div><div class="label">Shells</div></div>
+      <div class="stat-box"><div class="num">3,228</div><div class="label">Cake Shots</div></div>
+      <div class="stat-box"><div class="num">192</div><div class="label">Shell Breaks</div></div>
+      <div class="stat-box" style="border-color:rgba(76,175,80,0.4)"><div class="num" style="color:#4caf50">$1,768</div><div class="label">Total Investment</div></div>
+    </div>
+    <div style="margin-top:30px;color:#555;font-size:0.85rem;">🔥 Stay safe · Keep spectators back · Have a bucket of water ready 🔥</div>
+  </div>
+
+</div><!-- end slideshow -->
+
+<!-- Navigation -->
+<div class="nav">
+  <button class="nav-btn" id="prevBtn" onclick="changeSlide(-1)">◀</button>
+  <div class="nav-dots" id="dots"></div>
+  <span class="nav-counter" id="counter">1 / 19</span>
+  <button class="nav-btn" id="nextBtn" onclick="changeSlide(1)">▶</button>
+</div>
+
+<script>
+  // Starfield
+  const starsEl = document.getElementById('stars');
+  for (let i = 0; i < 120; i++) {
+    const s = document.createElement('div');
+    s.className = 'star';
+    const size = Math.random() * 2.5 + 0.5;
+    s.style.cssText = `width:${size}px;height:${size}px;top:${Math.random()*100}%;left:${Math.random()*100}%;animation-delay:${Math.random()*2}s;animation-duration:${1+Math.random()*2}s`;
+    starsEl.appendChild(s);
+  }
+
+  // Slideshow
+  const slides = document.querySelectorAll('.slide');
+  const total = slides.length;
+  let current = 0;
+
+  // Build dots
+  const dotsEl = document.getElementById('dots');
+  slides.forEach((s, i) => {
+    const d = document.createElement('div');
+    d.className = 'dot' + (s.classList.contains('slide-section') || s.classList.contains('slide-title') ? ' section' : '');
+    d.onclick = () => goTo(i);
+    dotsEl.appendChild(d);
+  });
+
+  function goTo(n) {
+    slides[current].classList.remove('active');
+    current = Math.max(0, Math.min(n, total - 1));
+    slides[current].classList.add('active');
+    document.getElementById('counter').textContent = `${current + 1} / ${total}`;
+    document.getElementById('progress').style.width = `${((current + 1) / total) * 100}%`;
+    document.querySelectorAll('.dot').forEach((d, i) => d.classList.toggle('active', i === current));
+  }
+
+  function changeSlide(dir) { goTo(current + dir); }
+
+  // Keyboard
+  document.addEventListener('keydown', e => {
+    if (e.key === 'ArrowRight' || e.key === 'ArrowDown' || e.key === ' ') changeSlide(1);
+    if (e.key === 'ArrowLeft' || e.key === 'ArrowUp') changeSlide(-1);
+  });
+
+  // Touch swipe
+  let touchX = 0;
+  document.addEventListener('touchstart', e => touchX = e.touches[0].clientX);
+  document.addEventListener('touchend', e => {
+    const diff = touchX - e.changedTouches[0].clientX;
+    if (Math.abs(diff) > 50) changeSlide(diff > 0 ? 1 : -1);
+  });
+
+  goTo(0);
+</script>
+</body>
+</html>
